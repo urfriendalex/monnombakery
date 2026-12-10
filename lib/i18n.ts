@@ -32,6 +32,7 @@ export const ui = {
     closePhoto: "Zamknij podgląd zdjęcia",
     newItemLabel: "nowe",
     newAutumnMenu: "nowe jesienne menu baru",
+    snowToggleLabel: "Efekt śniegu",
     currentMenu: "Aktualne menu",
     menuHeading: "Aktualne menu Mon Nom Bakery w Warszawie",
     homeTitle: "Sezonowe śniadania, kawa i wypieki w Warszawie",
@@ -77,6 +78,7 @@ export const ui = {
     closePhoto: "Close photo preview",
     newItemLabel: "new",
     newAutumnMenu: "new autumn bar menu",
+    snowToggleLabel: "Snow effect",
     currentMenu: "Current menu",
     menuHeading: "Current Mon Nom Bakery menu in Warsaw",
     homeTitle: "Seasonal brunch, coffee and bakes in Warsaw",
@@ -126,6 +128,17 @@ export function localizeMenuPageData(
       seoTitle: data.settings.seoTitleEn ?? data.settings.seoTitle,
       seoDescription:
         data.settings.seoDescriptionEn ?? data.settings.seoDescription,
+      seasonalBanner: data.settings.seasonalBanner
+        ? {
+            ...data.settings.seasonalBanner,
+            title:
+              data.settings.seasonalBanner.titleEn ??
+              data.settings.seasonalBanner.title,
+            imageAlt:
+              data.settings.seasonalBanner.imageAltEn ??
+              data.settings.seasonalBanner.imageAlt,
+          }
+        : undefined,
     },
     groups: data.groups.map((group) => ({
       ...group,

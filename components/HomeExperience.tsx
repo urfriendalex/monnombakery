@@ -1,10 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { FaqDisclosure } from "@/components/FaqDisclosure";
 import { Footer } from "@/components/Footer";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import {
+  SeasonalBanner,
+  isSeasonalBannerVisible,
+} from "@/components/SeasonalBanner";
 import { SiteShell } from "@/components/SiteShell";
+import { Snowfall } from "@/components/Snowfall";
 import { localizedPath, ui, type Locale } from "@/lib/i18n";
 import { getMenuItemsInPageOrder } from "@/lib/menu-order";
 import { absoluteUrl, siteName, siteUpdatedAt } from "@/lib/seo";
@@ -18,8 +22,15 @@ export async function HomeExperience({ locale }: { locale: Locale }) {
   const firstNewItem = getMenuItemsInPageOrder(groups, categories, items).find(
     (item) => item.isNew,
   );
+  const seasonalBanner = settings.seasonalBanner;
+  const showSeasonalBanner = isSeasonalBannerVisible({
+    banner: seasonalBanner,
+    menuPath,
+    newItem: firstNewItem,
+  });
   const actionNumber = (index: number) =>
-    `/${String(index + (firstNewItem ? 1 : 0)).padStart(2, "0")}`;
+    `/${String(index + (showSeasonalBanner ? 1 : 0)).padStart(2, "0")}`;
+  const snowfall = settings.snowfall;
   const description = settings.seoDescription ?? copy.homeDescription;
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -77,7 +88,12 @@ export async function HomeExperience({ locale }: { locale: Locale }) {
         <section className="landing-intro" aria-labelledby="landing-heading">
           <div className="landing-meta-row">
             <p className="landing-kicker">mon nom bakery</p>
-            <LanguageSwitch locale={locale} path="/" placement="home" />
+            <div className="landing-meta-controls">
+              {snowfall?.isEnabled ? (
+                <Snowfall settings={snowfall} locale={locale} />
+              ) : null}
+              <LanguageSwitch locale={locale} path="/" placement="home" />
+            </div>
           </div>
           <Link className="landing-intro-link" href={menuPath}>
             <h1 id="landing-heading">{copy.homeHeading}</h1>
@@ -86,23 +102,13 @@ export async function HomeExperience({ locale }: { locale: Locale }) {
         </section>
 
         <nav className="landing-actions" aria-label={copy.quickLinks}>
-          {firstNewItem ? (
-            <Link
-              className="landing-link landing-link-seasonal"
-              href={`${menuPath}#${firstNewItem._id}`}
-              aria-label={`${copy.newAutumnMenu}: ${firstNewItem.name}`}
-            >
-              <Image
-                src="/menu/autumn-bar-menu.jpg"
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 460px) 100vw, 460px"
-              />
-              <span className="landing-link-seasonal-copy">{copy.newAutumnMenu}</span>
-              <span className="landing-link-seasonal-index" aria-hidden="true">{actionNumber(0)}</span>
-            </Link>
-          ) : null}
+          <SeasonalBanner
+            banner={seasonalBanner}
+            locale={locale}
+            menuPath={menuPath}
+            newItem={firstNewItem}
+            indexLabel={actionNumber(0)}
+          />
           <Link className="landing-link landing-link-primary" href={menuPath}>
             <span>Menu</span><span aria-hidden="true">{actionNumber(1)}</span>
           </Link>

@@ -387,9 +387,59 @@ img {
 
 .landing-meta-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
+}
+
+.landing-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.snow-toggle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.snow-toggle:hover,
+.snow-toggle:focus-visible {
+  color: var(--text-intense);
+  outline: none;
+}
+
+.snow-toggle:focus-visible {
+  outline: 2px solid var(--active-line);
+  outline-offset: 2px;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  color: var(--text-intense);
+  transform: rotate(60deg);
+}
+
+.snow-toggle[aria-pressed="false"] svg {
+  opacity: 0.75;
+}
+
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .landing-intro-link {
@@ -537,7 +587,13 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(14, 10, 4, 0.8), rgba(14, 10, 4, 0.12) 72%, rgba(14, 10, 4, 0.34));
+  /* --seasonal-overlay (0-1) comes from the banner's Sanity setting. */
+  background: linear-gradient(
+    90deg,
+    rgb(14 10 4 / calc(var(--seasonal-overlay, 0.8))),
+    rgb(14 10 4 / calc(var(--seasonal-overlay, 0.8) * 0.15)) 72%,
+    rgb(14 10 4 / calc(var(--seasonal-overlay, 0.8) * 0.425))
+  );
   pointer-events: none;
 }
 
