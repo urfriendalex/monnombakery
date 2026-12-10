@@ -387,50 +387,49 @@ img {
 
 .landing-meta-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-md);
 }
 
-.landing-meta-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+.landing-hero {
+  position: relative;
 }
 
+/* Keeps a long tagline clear of the toggle sharing its line. */
+.landing-hero:has(.snow-toggle) .landing-description {
+  padding-right: 44px;
+}
+
+/* A 44px target, centred on the tagline's last line. */
 .snow-toggle {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(var(--text-caption) * 1.45 / 2);
   display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
+  place-items: center end;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--muted);
+  color: inherit;
   cursor: pointer;
-  transition:
-    color 160ms var(--ease-out),
-    transform 420ms var(--ease-out);
-}
-
-.snow-toggle:hover,
-.snow-toggle:focus-visible {
-  color: var(--text-intense);
-  outline: none;
+  transform: translateY(50%);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .snow-toggle:focus-visible {
   outline: 2px solid var(--active-line);
-  outline-offset: 2px;
 }
 
-.snow-toggle[aria-pressed="true"] {
-  color: var(--text-intense);
-  transform: rotate(60deg);
+.snow-toggle svg {
+  transition: opacity 160ms var(--ease-out);
 }
 
 .snow-toggle[aria-pressed="false"] svg {
-  opacity: 0.75;
+  opacity: 0.35;
 }
 
 .snowfall-canvas {
