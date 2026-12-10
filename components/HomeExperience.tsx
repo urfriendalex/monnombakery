@@ -88,17 +88,17 @@ export async function HomeExperience({ locale }: { locale: Locale }) {
         <section className="landing-intro" aria-labelledby="landing-heading">
           <div className="landing-meta-row">
             <p className="landing-kicker">mon nom bakery</p>
-            <div className="landing-meta-controls">
-              {snowfall?.isEnabled ? (
-                <Snowfall settings={snowfall} locale={locale} />
-              ) : null}
-              <LanguageSwitch locale={locale} path="/" placement="home" />
-            </div>
+            <LanguageSwitch locale={locale} path="/" placement="home" />
           </div>
-          <Link className="landing-intro-link" href={menuPath}>
-            <h1 id="landing-heading">{copy.homeHeading}</h1>
-            <p className="landing-description">{settings.description ?? copy.homeDescription}</p>
-          </Link>
+          <div className="landing-hero">
+            <Link className="landing-intro-link" href={menuPath}>
+              <h1 id="landing-heading">{copy.homeHeading}</h1>
+              <p className="landing-description">{settings.description ?? copy.homeDescription}</p>
+            </Link>
+            {snowfall?.isEnabled ? (
+              <Snowfall settings={snowfall} locale={locale} />
+            ) : null}
+          </div>
         </section>
 
         <nav className="landing-actions" aria-label={copy.quickLinks}>

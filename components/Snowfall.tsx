@@ -20,21 +20,21 @@ const DEFAULTS = {
   color: "#8ca5c0",
 } as const;
 
-/** Fallback for private browsing, where localStorage throws or is wiped. */
+/** Only consulted when localStorage has no answer, e.g. because it is blocked. */
 let memoryPreference: boolean | null = null;
 
 function readPreference() {
-  if (memoryPreference !== null) {
-    return memoryPreference;
-  }
-
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
 
-    return stored === "on" ? true : stored === "off" ? false : null;
+    if (stored === "on" || stored === "off") {
+      return stored === "on";
+    }
   } catch {
-    return null;
+    // Blocked storage: fall through to this page load's own choice.
   }
+
+  return memoryPreference;
 }
 
 function writePreference(isPlaying: boolean) {
