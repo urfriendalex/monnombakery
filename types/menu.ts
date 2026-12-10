@@ -9,14 +9,56 @@ export type SanityImageAsset = {
   };
 };
 
+export type SanityImageHotspot = {
+  x: number;
+  y: number;
+  width?: number;
+  height?: number;
+};
+
+/** Fractions of the image trimmed off each side in the Studio's crop tool. */
+export type SanityImageCrop = {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
 export type SanityImage = {
   asset?: SanityImageAsset;
   alt?: string;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
 };
 
 export type SanityRef = {
   _ref: string;
   _type: "reference";
+};
+
+export type SeasonalBannerLinkTarget = "newMenuItem" | "menuPage" | "customUrl";
+
+export type SeasonalBanner = {
+  isVisible?: boolean;
+  title?: string;
+  titleEn?: string;
+  image?: SanityImage;
+  imageAlt?: string;
+  imageAltEn?: string;
+  linkTarget?: SeasonalBannerLinkTarget;
+  customUrl?: string;
+  overlayStrength?: number;
+};
+
+export type SnowfallSettings = {
+  isEnabled?: boolean;
+  autoPlay?: boolean;
+  showToggle?: boolean;
+  density?: number;
+  maxSize?: number;
+  speed?: number;
+  wind?: number;
+  color?: string;
 };
 
 export type RestaurantSettings = {
@@ -47,6 +89,8 @@ export type RestaurantSettings = {
   seoTitleEn?: string;
   seoDescription?: string;
   seoDescriptionEn?: string;
+  seasonalBanner?: SeasonalBanner;
+  snowfall?: SnowfallSettings;
 };
 
 export type MenuGroup = {

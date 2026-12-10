@@ -46,7 +46,35 @@ export const restaurantSettingsQuery = `*[_type == "restaurantSettings"][0]{
   seoTitle,
   seoTitleEn,
   seoDescription,
-  seoDescriptionEn
+  seoDescriptionEn,
+  seasonalBanner{
+    isVisible,
+    title,
+    titleEn,
+    image{
+      ...,
+      asset->{
+        _id,
+        url,
+        metadata { dimensions, lqip }
+      }
+    },
+    imageAlt,
+    imageAltEn,
+    linkTarget,
+    customUrl,
+    overlayStrength
+  },
+  snowfall{
+    isEnabled,
+    autoPlay,
+    showToggle,
+    density,
+    maxSize,
+    speed,
+    wind,
+    color
+  }
 }`;
 
 export const visibleMenuGroupsQuery = `*[_type == "menuGroup" && isVisible == true] | order(order asc, title asc) {

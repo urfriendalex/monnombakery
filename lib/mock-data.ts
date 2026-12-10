@@ -19,6 +19,23 @@ export const mockMenuData: MenuPageData = {
     footerNote: "Zamówienie można złożyć przy kasie",
     seoTitle: "Mon Nom Bakery Menu",
     seoDescription: "Minimalne menu śniadaniowe Mon Nom Bakery.",
+    seasonalBanner: {
+      isVisible: true,
+      title: "nowe jesienne menu baru",
+      titleEn: "new autumn bar menu",
+      linkTarget: "newMenuItem",
+      overlayStrength: 80,
+    },
+    snowfall: {
+      isEnabled: true,
+      autoPlay: true,
+      showToggle: true,
+      density: 160,
+      maxSize: 10,
+      speed: 100,
+      wind: 100,
+      color: "#8ca5c0",
+    },
   },
   groups: [
     {

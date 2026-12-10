@@ -30,5 +30,7 @@ export const restaurantSettings = defineType({
     defineField({ name: "seoTitleEn", title: "SEO title (English)", type: "string" }),
     defineField({ name: "seoDescription", title: "SEO description (Polish)", type: "text" }),
     defineField({ name: "seoDescriptionEn", title: "SEO description (English)", type: "text" }),
+    defineField({ name: "seasonalBanner", title: "Seasonal banner (homepage)", type: "seasonalBanner" }),
+    defineField({ name: "snowfall", title: "Snowfall effect (homepage)", type: "snowfallSettings" }),
   ],
 });
