@@ -4,8 +4,8 @@ Mon Nom Bakery is a Warsaw bakery and brunch spot with an online menu for breakf
 
 ## Key Pages
 
-- Home: https://monnombakery.pl/
-- Menu: https://monnombakery.pl/menu
+- Home: https://www.monnombakery.com/
+- Menu: https://www.monnombakery.com/menu
 
 ## AI Usage Notes
 
