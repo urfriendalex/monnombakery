@@ -1,5 +1,5 @@
 export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://monnombakery.pl",
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monnombakery.com",
 );
 
 export const siteUpdatedAt = "2026-08-08";
